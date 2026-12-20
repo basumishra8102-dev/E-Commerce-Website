@@ -1,35 +1,69 @@
 E-Commerce Website
 
-A full-stack E-Commerce Web Application built using Python, Flask, SQLite, HTML, CSS, and JavaScript.
+A full-stack E-Commerce Website developed using Python, Flask, SQLite, HTML, CSS, and JavaScript.
 
-Features
+Project Overview
 
-- User Registration and Login
-- Product Management
-- Shopping Cart and Wishlist
-- Order Management
-- Admin Dashboard
-- Customer Notifications
-- Password Reset
+This project provides an online shopping platform where customers can browse products, manage their accounts, add products to their wishlist, place orders, and track their purchases.
 
 Technologies Used
 
-- Python
-- Flask
-- SQLite
-- HTML
-- CSS
-- JavaScript
+- Frontend: HTML, CSS, JavaScript
+- Backend: Python, Flask
+- Database: SQLite
+- Tools: VS Code, Git, GitHub, GitHub Desktop
 
-Installation
+Key Features
 
-1. Clone this repository.
-2. Install dependencies:
-   "pip install -r requirements.txt"
-3. Configure your ".env" file.
-4. Run the application:
-   "python backend/app.py"
+- Customer Registration and Login
+- Secure Authentication
+- Password Reset through Email
+- Product Management
+- Shopping Cart and Checkout
+- Wishlist Management
+- Order Management and Tracking
+- Customer Profile Management
+- Product Reviews
+- Admin Dashboard
+- Order Status Notifications
+- Customer Address Management
+- Return and Refund Management
 
-Author
+Project Structure
+
+- "backend/" – Flask application and backend logic
+- "frontend/" – Frontend HTML files
+- "static/" – CSS, JavaScript and images
+- "README.md" – Project documentation
+
+Installation and Setup
+
+1. Clone the repository:
+   
+   git clone YOUR_GITHUB_REPOSITORY_URL
+
+2. Navigate to the project folder.
+
+3. Create and activate a virtual environment.
+
+4. Install the required dependencies:
+   
+   pip install -r requirements.txt
+
+5. Configure the required environment variables in a ".env" file.
+
+6. Run the Flask application using the appropriate application path:
+   
+   python backend/app.py
+
+7. Open the local application in your browser.
+
+Developer
 
 Basu Mishra
+
+GitHub: https://github.com/basumishra8102-dev/E-Commerce-Website.gitS
+
+---
+
+This project was developed to gain practical experience in full-stack web development, database management, backend development, and web application security.
