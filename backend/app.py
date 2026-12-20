@@ -4558,7 +4558,8 @@ def toggle_coupon(coupon_id):
         }), 500
 
     finally:
-        connection.close()          
+        connection.close() 
+create_database()         
 if __name__ == "__main__":
     if "--create-admin" in sys.argv:
         create_admin_account()
