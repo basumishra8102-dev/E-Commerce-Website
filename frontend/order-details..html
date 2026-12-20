@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Details</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Order Details</h1>
+        <nav>
+            <a href="/admin">Back to Dashboard</a>
+        </nav>
+    </header>
+
+    <main class="order-details-container">
+        <h2>Order Information</h2>
+
+        <div id="order-details-message">
+            Loading order details...
+        </div>
+
+        <div id="order-details-content" hidden>
+            <h3>Customer Information</h3>
+            <p><strong>Order ID:</strong> <span id="detail-order-id"></span></p>
+            <p><strong>Name:</strong> <span id="detail-name"></span></p>
+            <p><strong>Email:</strong> <span id="detail-email"></span></p>
+            <p><strong>Phone:</strong> <span id="detail-phone"></span></p>
+            <p><strong>Address:</strong> <span id="detail-address"></span></p>
+
+            <h3>Products</h3>
+            <div id="detail-products"></div>
+
+            <h3>Payment Summary</h3>
+            <p><strong>Total:</strong> ₹<span id="detail-total"></span></p>
+
+            <h3>Order Status</h3>
+            <p id="detail-status"></p>
+
+            <p><strong>Order Date:</strong> <span id="detail-date"></span></p>
+        </div>
+    </main>
+
+    <script src="/static/order-details.js"></script>
+</body>
+</html>

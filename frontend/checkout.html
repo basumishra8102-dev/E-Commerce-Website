@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout</title>
+
+    <link rel="stylesheet"
+          href="/static/style.css">
+
+</head>
+
+<body class="checkout-page">
+
+<header>
+
+    <h1>My E-Commerce Website</h1>
+
+    <nav>
+
+        <a href="/">Home</a>
+
+        <a href="/cart">Cart 🛒</a>
+
+    </nav>
+
+</header>
+
+
+<section class="checkout-section">
+
+    <h2>Checkout</h2>
+
+    <form id="checkout-form">
+
+        <label>
+            Full Name
+        </label>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Enter your name"
+            required
+        >
+
+
+        <label>
+            Email
+        </label>
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Enter your email"
+            required
+        >
+
+
+        <label>
+            Phone Number
+        </label>
+
+        <input
+            type="tel"
+            id="phone"
+            placeholder="Enter phone number"
+            required
+        >
+
+
+        <label>
+            Address
+        </label>
+
+        <textarea
+            id="address"
+            placeholder="Enter your address"
+            required
+        ></textarea>
+ <!-- Coupon Code Section -->
+<div class="coupon-section">
+
+    <h3>🎟️ Apply Coupon</h3>
+
+    <div class="coupon-input-group">
+        <input
+            type="text"
+            id="coupon-code"
+            placeholder="Enter coupon code"
+        >
+
+        <button type="button" id="apply-coupon">
+            Apply Coupon
+        </button>
+    </div>
+
+    <p id="coupon-message"></p>
+
+    <div id="discount-summary" style="display: none;">
+        <p>Discount: <span id="coupon-discount">₹0</span></p>
+        <p>Final Total: <span id="coupon-final-total">₹0</span></p>
+    </div>
+
+</div>       
+<p id="checkout-message"></p>
+
+        <button type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</section>
+
+
+<footer>
+
+    <p>© 2026 My E-Commerce Website</p>
+
+</footer>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+<script src="../static/script.js"></script>
+
+</body>
+
+</html>

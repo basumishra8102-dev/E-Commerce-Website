@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body class="admin-page">
+<header class="admin-header">
+    <div>
+        <h1>Admin Dashboard</h1>
+        <p>Manage Customer Orders</p>
+    </div>
+
+    <button id="logout-btn" type="button">
+        Logout
+    </button>
+</header>
+    <main class="admin-container">
+
+        <h2>Dashboard Overview </h2>
+
+        <!-- Summary Cards -->
+        <section class="dashboard-cards">
+
+            <div class="summary-card total-orders">
+                <div class="summary-icon">🛍️</div>
+                <div>
+                    <p>Total Orders</p>
+                    <h3 id="total-orders">0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card total-sales">
+                <div class="summary-icon">₹</div>
+                <div>
+                    <p>Total Sales</p>
+                    <h3 id="total-sales">₹0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card pending-orders">
+                <div class="summary-icon">🕒</div>
+                <div>
+                    <p>Pending Orders</p>
+                    <h3 id="pending-orders">0</h3>
+                </div>
+            </div>
+
+            <div class="summary-card delivered-orders">
+                <div class="summary-icon">📦</div>
+                <div>
+                    <p>Delivered Orders</p>
+                    <h3 id="delivered-orders">0</h3>
+                </div>
+            </div>
+
+        </section>
+        <!-- Sales Analytics Dashboard -->
+<section class="products-section analytics-section">
+
+    <h2>📊 Sales Analytics Dashboard</h2>
+
+    <!-- Date Filter -->
+    <div class="analytics-filter">
+        <div>
+            <label for="analytics-start-date">From Date</label>
+            <input type="date" id="analytics-start-date">
+        </div>
+
+        <div>
+            <label for="analytics-end-date">To Date</label>
+            <input type="date" id="analytics-end-date">
+        </div>
+
+        <button type="button" id="apply-analytics-filter">
+            Apply Filter
+        </button>
+
+        <button type="button" id="reset-analytics-filter">
+            Reset
+        </button>
+    </div>
+
+    <!-- Analytics Summary -->
+    <div class="dashboard-cards">
+
+        <div class="summary-card total-sales">
+            <div class="summary-icon">₹</div>
+            <div>
+                <p>Sales (Non-cancelled)</p>
+                <h3 id="analytics-revenue">₹0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card total-orders">
+            <div class="summary-icon">🛍️</div>
+            <div>
+                <p>Total Orders</p>
+                <h3 id="analytics-orders">0</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Sales Charts -->
+    <div class="analytics-charts">
+
+        <div class="analytics-chart-card">
+            <h3>Monthly Sales</h3>
+            <canvas id="monthly-sales-chart"></canvas>
+        </div>
+
+        <div class="analytics-chart-card">
+            <h3>Daily Sales</h3>
+            <canvas id="daily-sales-chart"></canvas>
+        </div>
+
+        <div class="analytics-chart-card">
+            <h3>Order Status</h3>
+            <canvas id="order-status-chart"></canvas>
+        </div>
+
+    </div>
+
+    <!-- Best Selling Products -->
+    <div class="analytics-table">
+        <h3>🏆 Best-Selling Products</h3>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product Name</th>
+                        <th>Total Quantity Sold</th>
+                        <th>Total Sales</th>
+                    </tr>
+                </thead>
+
+                <tbody id="best-selling-products-body">
+                    <tr>
+                        <td colspan="3">Loading...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+<!-- Payment History Section -->
+<section class="payment-history-section">
+
+    <h2>Payment History</h2>
+<!-- Payment Summary Cards -->
+<div class="dashboard-cards payment-summary-cards">
+
+    <div class="summary-card total-orders">
+        <div class="summary-icon">💳</div>
+        <div>
+            <p>Total Payments</p>
+            <h3 id="payment-total-count">0</h3>
+        </div>
+    </div>
+
+    <div class="summary-card total-sales">
+        <div class="summary-icon">✅</div>
+        <div>
+            <p>Successful Payments</p>
+            <h3 id="payment-success-count">0</h3>
+        </div>
+    </div>
+
+    <div class="summary-card pending-orders">
+        <div class="summary-icon">❌</div>
+        <div>
+            <p>Failed Payments</p>
+            <h3 id="payment-failed-count">0</h3>
+        </div>
+    </div>
+
+    <div class="summary-card delivered-orders">
+        <div class="summary-icon">₹</div>
+        <div>
+            <p>Successful Amount</p>
+            <h3 id="payment-success-amount">₹0</h3>
+        </div>
+    </div>
+
+</div>
+    <div class="payment-filter">
+        <label for="payment-status-filter">
+            Filter Payments:
+        </label>
+
+        <select id="payment-status-filter">
+            <option value="All">All Payments</option>
+            <option value="Paid">Successful</option>
+            <option value="Failed">Failed</option>
+            <option value="Created">Pending</option>
+        </select>
+    <input
+    type="text"
+    id="payment-search"
+    placeholder="Search Payment ID or Order ID..."
+>    
+<button type="button" id="export-payment-csv">
+    📥 Export CSV
+</button>
+    </div>
+
+    <div class="payment-table-container">
+        <table class="payment-table">
+            <thead>
+                <tr>
+                    <th>Payment ID</th>
+                    <th>Order ID</th>
+                    <th>Amount</th>
+                    <th>Payment Status</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="payment-history-body">
+                <tr>
+                    <td colspan="6">Loading payments...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+
+        <!-- Inventory Overview Cards -->
+<section class="inventory-overview">
+
+    <h2>Inventory Overview</h2>
+
+    <div class="dashboard-cards">
+
+        <div class="summary-card">
+            <div class="summary-icon">📦</div>
+            <div>
+                <p>Total Products</p>
+                <h3 id="inventory-total-products">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">📊</div>
+            <div>
+                <p>Total Stock Units</p>
+                <h3 id="inventory-total-stock">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">⚠️</div>
+            <div>
+                <p>Low Stock Products</p>
+                <h3 id="inventory-low-stock">0</h3>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">❌</div>
+            <div>
+                <p>Out of Stock</p>
+                <h3 id="inventory-out-of-stock">0</h3>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+<!-- Low Stock Alert Section -->
+<section class="inventory-alert-section">
+
+    <h2>⚠️ Low Stock Alerts</h2>
+
+    <div id="low-stock-alerts">
+        Loading low stock products...
+    </div>
+
+</section>
+        <!-- Admin Dashboard Analytics -->
+<section class="analytics-section">
+
+    <h2>Dashboard Analytics</h2>
+    <p>Monitor your store sales and product performance.</p>
+
+    <!-- Monthly Revenue -->
+    <div class="analytics-card">
+        <h3>Monthly Revenue</h3>
+        <div id="monthly-revenue">
+            Loading monthly revenue...
+        </div>
+    </div>
+
+    <!-- Sales Graph -->
+    <div class="analytics-card">
+        <h3>Monthly Sales Graph</h3>
+        <canvas id="sales-chart"></canvas>
+    </div>
+
+    <!-- Top Selling Products -->
+    <div class="analytics-card">
+        <h3>Top Selling Products</h3>
+        <div id="top-selling-products">
+            Loading top selling products...
+        </div>
+    </div>
+<!-- Sales Conversion Funnel -->
+<div class="analytics-card">
+    <h3>Sales Conversion Funnel</h3>
+
+    <div class="funnel-filter">
+        <label for="funnel-period">Select Period:</label>
+
+        <select id="funnel-period">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="7days">Last 7 Days</option>
+            <option value="30days">Last 30 Days</option>
+        </select>
+    </div>
+
+    <div id="conversion-funnel">
+        Loading conversion analytics...
+    </div>
+</div>
+</section>
+<!-- Product Management -->
+<section class="products-section">
+    <h2>Product Management</h2>
+    <p>Add a new product to your store.</p>
+
+    <form id="add-product-form" class="product-form">
+
+        <label for="product-name">Product Name</label>
+        <input
+            type="text"
+            id="product-name"
+            placeholder="Enter product name"
+            required
+        >
+
+        <label for="product-price">Price (₹)</label>
+        <input
+            type="number"
+            id="product-price"
+            min="0"
+            step="0.01"
+            placeholder="Enter price"
+            required
+        >
+
+        <label for="product-stock">Stock Quantity</label>
+        <input
+            type="number"
+            id="product-stock"
+            min="0"
+            step="1"
+            placeholder="Enter stock quantity"
+            required
+        >
+
+        <label for="product-description">Description</label>
+        <textarea
+            id="product-description"
+            rows="3"
+            placeholder="Enter product description"
+        ></textarea>
+
+        <label for="product-image">Image URL (optional)</label>
+        <input
+            type="url"
+            id="product-image"
+            placeholder="https://example.com/image.jpg"
+        >
+
+        <button type="submit">Add Product</button>
+
+        <p id="product-message"></p>
+    </form>
+</section>
+<!-- Stock Update Management -->
+<section class="stock-update-section">
+
+    <h2>📦 Stock Update Management</h2>
+    <p>Add or reduce product stock manually.</p>
+
+    <form id="stock-update-form">
+
+        <label for="stock-product">Select Product</label>
+        <select id="stock-product" required>
+            <option value="">Select a product</option>
+        </select>
+
+        <label for="stock-action">Stock Action</label>
+        <select id="stock-action" required>
+            <option value="add">Add Stock</option>
+            <option value="reduce">Reduce Stock</option>
+        </select>
+
+        <label for="stock-quantity">Quantity</label>
+        <input
+            type="number"
+            id="stock-quantity"
+            min="1"
+            step="1"
+            placeholder="Enter quantity"
+            required
+        >
+
+        <label for="stock-note">Reason</label>
+        <textarea
+            id="stock-note"
+            rows="3"
+            maxlength="250"
+            placeholder="Enter reason for stock update"
+        ></textarea>
+
+        <button type="submit">Update Stock</button>
+
+        <p id="stock-update-message"></p>
+
+    </form>
+
+</section>
+<!-- Inventory Stock History -->
+<section class="inventory-history-section">
+
+    <h2>📋 Inventory Stock History</h2>
+    <p>Track all manual stock additions and reductions.</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product Name</th>
+                    <th>Previous Stock</th>
+                    <th>Stock Changed</th>
+                    <th>New Stock</th>
+                    <th>Change Type</th>
+                    <th>Reason</th>
+                    <th>Date & Time</th>
+                </tr>
+            </thead>
+
+            <tbody id="inventory-history-body">
+                <tr>
+                    <td colspan="8">Loading inventory history...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+<!-- Saved Products List -->
+<section class="products-section">
+    <h2>All Products</h2>
+    <p id="products-count">Loading products...</p>
+<div class="product-controls">
+
+    <input
+        type="text"
+        id="search-products"
+        placeholder="Search product by name..."
+    >
+
+    <select id="filter-products">
+        <option value="all">All Products</option>
+        <option value="in-stock">In Stock</option>
+        <option value="low-stock">Low Stock</option>
+        <option value="out-of-stock">Out of Stock</option>
+    </select>
+<select id="sort-products">
+    <option value="newest">Newest First</option>
+    <option value="price-low">Price: Low to High</option>
+    <option value="price-high">Price: High to Low</option>
+</select>
+</div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Product Name</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Description</th>
+                     <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody id="products-body"></tbody>
+        </table>
+    </div>
+</section>
+<!-- Customer Management Section -->
+<section class="products-section">
+
+    <h2>Customer Management</h2>
+
+    <p id="customers-count">Loading customers...</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer Name</th>
+                    <th>Email</th>
+                    <th>Total Orders</th>
+                    <th>Total Spending</th>
+                    <th>Account Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="customers-body"></tbody>
+
+        </table>
+    </div>
+
+</section>
+<!-- Product Review Management Section -->
+<section class="products-section">
+
+    <h2>Product Review Management</h2>
+
+    <p id="reviews-count">Loading reviews...</p>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Review ID</th>
+                    <th>Product Name</th>
+                    <th>Customer Name</th>
+                    <th>Rating</th>
+                    <th>Review</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="admin-reviews-body"></tbody>
+
+        </table>
+    </div>
+
+</section>
+<!-- Coupon Management -->
+<section class="products-section" id="coupon-management">
+
+    <h2>🎟️ Coupon Management</h2>
+    <p>Create and manage store discount coupons.</p>
+
+    <form id="add-coupon-form" class="product-form">
+
+        <label for="coupon-code">Coupon Code</label>
+        <input
+            type="text"
+            id="coupon-code"
+            placeholder="Example: SAVE20"
+            required
+        >
+
+        <label for="coupon-discount">Discount Percentage (%)</label>
+        <input
+            type="number"
+            id="coupon-discount"
+            min="1"
+            max="100"
+            step="1"
+            placeholder="Enter discount percentage"
+            required
+        >
+
+        <label for="coupon-expiry">Expiry Date</label>
+        <input
+            type="date"
+            id="coupon-expiry"
+            required
+        >
+
+        <button type="submit">Create Coupon</button>
+
+        <p id="coupon-message"></p>
+    </form>
+
+    <h3>All Coupons</h3>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Coupon Code</th>
+                    <th>Discount</th>
+                    <th>Expiry Date</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="coupons-body">
+                <tr>
+                    <td colspan="5">Loading coupons...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+        <!-- Orders Table -->
+        <section class="orders-section">
+<div class="order-controls">
+    <input
+        type="text"
+        id="search-orders"
+        placeholder="Search by customer name or order ID..."
+    >
+
+    <select id="filter-status">
+        <option value="All">All Orders</option>
+        <option value="Pending">Pending</option>
+        <option value="Shipped">Shipped</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+</div>
+            <h2>All Orders</h2>
+
+            <p id="order-count">Loading orders...</p>
+            <p id="admin-message"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Phone</th>
+                            <th>Address</th>
+                            <th>Total</th>
+                            <th>Products</th>
+                            <th>Order Date</th>
+                            <th>Order Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="orders-body"></tbody>
+                </table>
+            </div>
+
+        </section>
+<!-- Product Reviews Management -->
+<section class="card" id="admin-product-reviews">
+    <h2>Product Reviews Management</h2>
+
+    <p>View and manage customer product reviews.</p>
+
+    <div id="admin-reviews-list">
+        Loading customer reviews...
+    </div>
+</section>
+    </main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/admin.js"></script>
+<!-- Return Requests Management -->
+<section class="card" id="admin-return-requests">
+
+    <h2>Return Requests Management</h2>
+
+    <p>View and manage customer product return requests.</p>
+<!-- Return Request Search and Filter -->
+<div class="return-filters">
+
+    <input
+        type="text"
+        id="return-search"
+        placeholder="Search by Return ID, Order ID or Product..."
+    >
+
+    <select id="return-status-filter">
+        <option value="All">All Statuses</option>
+        <option value="Return Requested">Return Requested</option>
+        <option value="Approved">Approved</option>
+        <option value="Rejected">Rejected</option>
+        <option value="Product Received">Product Received</option>
+        <option value="Refund Processed">Refund Processed</option>
+    </select>
+
+</div>
+    <div id="admin-returns-message"></div>
+
+    <div class="table-responsive">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>Return ID</th>
+                    <th>Order ID</th>
+                    <th>Product</th>
+                    <th>Quantity</th>
+                    <th>Reason</th>
+                    <th>Description</th>
+                    <th>Status</th>
+                    <th>Refund Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="admin-returns-list">
+                <tr>
+                    <td colspan="9">Loading return requests...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>    
+<!-- Order Details Modal -->
+<div id="order-details-modal" class="order-modal" hidden>
+    <div class="order-modal-backdrop" id="order-modal-backdrop"></div>
+
+    <div class="order-modal-content" role="dialog"
+         aria-modal="true" aria-labelledby="modal-order-title">
+
+        <div class="order-modal-header">
+            <div>
+                <h2 id="modal-order-title">Order Details</h2>
+                <p>Complete customer and order information</p>
+            </div>
+
+            <button type="button" id="close-order-modal"
+                    class="order-modal-close" aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <div id="modal-order-content" class="order-modal-body"></div>
+    </div>
+</div>
+<!-- Customer Order History Modal -->
+
+<div id="customer-orders-modal" class="order-modal" hidden>
+
+    <div
+        class="order-modal-backdrop"
+        id="customer-orders-backdrop">
+    </div>
+
+    <div class="order-modal-content"
+         role="dialog"
+         aria-modal="true">
+
+        <div class="order-modal-header">
+
+            <div>
+                <h2 id="customer-orders-title">
+                    Customer Order History
+                </h2>
+
+                <p>All orders placed by this customer</p>
+            </div>
+
+            <button
+                type="button"
+                id="close-customer-orders"
+                class="order-modal-close"
+                aria-label="Close">
+                &times;
+            </button>
+
+        </div>
+
+        <div
+            id="customer-orders-content"
+            class="order-modal-body">
+        </div>
+
+    </div>
+
+</div>
+<!-- Payment Details Modal -->
+<div id="payment-details-modal" class="payment-modal">
+
+    <div class="payment-modal-content">
+
+        <div class="payment-modal-header">
+            <h2>Payment Details</h2>
+
+            <button
+                type="button"
+                id="close-payment-modal"
+                class="close-payment-modal"
+            >
+                &times;
+            </button>
+        </div>
+
+        <div id="payment-details-content">
+            <!-- Payment details will appear here -->
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>
