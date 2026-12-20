@@ -1,0 +1,16 @@
+# Python
+pycache/
+*.pyc
+venv/
+
+# Environment
+.env
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.log
+.DS_Store
