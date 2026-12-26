@@ -1,5 +1,6 @@
 import os
 import sys
+import hmac
 from dotenv import load_dotenv
 from flask_mail import Mail, Message
 load_dotenv()
@@ -1630,7 +1631,49 @@ def admin_login_page():
         "admin-login.html"
     )
 
+@app.route("/api/create-live-admin", methods=["POST"])
+def create_live_admin():
 
+    data = request.get_json(silent=True) or {}
+
+    setup_token = request.headers.get("X-Admin-Setup-Token", "")
+    expected_token = os.getenv("ADMIN_SETUP_TOKEN", "")
+
+    if not expected_token or not hmac.compare_digest(
+        setup_token, expected_token
+    ):
+        return jsonify({"error": "Unauthorized access."}), 401
+
+    username = data.get("username", "").strip()
+    password = data.get("password", "")
+
+    if not username or len(username) < 4:
+        return jsonify({"error": "Username must be at least 4 characters."}), 400
+
+    if not isinstance(password, str) or len(password) < 12:
+        return jsonify({"error": "Password must be at least 12 characters."}), 400
+
+    password_hash = generate_password_hash(password)
+
+    connection = sqlite3.connect(DATABASE)
+
+    try:
+        connection.execute("""
+            INSERT INTO admin_users (username, password_hash)
+            VALUES (?, ?)
+            ON CONFLICT(username)
+            DO UPDATE SET password_hash = excluded.password_hash
+        """, (username, password_hash))
+
+        connection.commit()
+
+        return jsonify({
+            "success": True,
+            "message": "Live admin account created successfully."
+        }), 200
+
+    finally:
+        connection.close()
 @app.route("/api/admin-login", methods=["POST"])
 def admin_login():
     data = request.get_json(silent=True) or {}
